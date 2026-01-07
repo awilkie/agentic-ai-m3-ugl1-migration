@@ -1,0 +1,10 @@
+.env
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.png
+*.jpg
+*.txt
+!walkthrough.md
+!requirements.txt
