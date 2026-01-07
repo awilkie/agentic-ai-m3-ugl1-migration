@@ -8,3 +8,5 @@ __pycache__/
 *.txt
 !walkthrough.md
 !requirements.txt
+!app_flow.txt
+!app_flow.txt

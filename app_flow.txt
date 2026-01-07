@@ -1,0 +1,63 @@
+
++-------------------------------------------------------+
+|                 START COMPONENT                       |
+|           (M3_UGL_1.py Entry Point)                   |
++-------------------------------------------------------+
+                        |
+                        v
++-------------------------------------------------------+
+|  1. Setup Environment                                 |
+|  - Load .env (API Keys)                               |
+|  - Initialize aisuite Client (Google Provider)        |
++-------------------------------------------------------+
+                        |
+                        v
++-------------------------------------------------------+
+|  2. Define Tools (Python Functions)                   |
+|  - get_current_time()                                 |
+|  - get_weather_from_ip() (External API)               |
+|  - write_txt_file() (File System)                     |
+|  - generate_qr_code() (Image Gen)                     |
++-------------------------------------------------------+
+                        |
+                        v
++-------------------------------------------------------+
+|  3. Simple Tool Call Demo                             |
+|  - Prompt: "What time is it?"                         |
+|  - LLM decides -> Call get_current_time()             |
+|  - Result -> LLM -> "It is 12:00 PM"                  |
++-------------------------------------------------------+
+                        |
+                        v
++-------------------------------------------------------+
+|  4. Manual Tool Handling Demo                         |
+|  - Define Tool Schema manually                        |
+|  - Call LLM -> Returns Tool Call Request              |
+|  - Execute Tool Locally (Python)                      |
+|  - Send Result back to LLM                            |
++-------------------------------------------------------+
+                        |
+                        v
++-------------------------------------------------------+
+|  5. Multi-Tool Selection Demo                         |
+|  - Prompt: "Get weather", "Write note", "Make QR"     |
+|  - Tool Suite: [Time, Weather, Write, QR]             |
+|  - LLM Selects appropriate tool for each prompt       |
+|  - e.g., Weather -> get_weather_from_ip()             |
++-------------------------------------------------------+
+                        |
+                        v
++-------------------------------------------------------+
+|  6. Complex Multi-Step Orchestration                  |
+|  - Prompt: "Make QR code AND Write Weather Note"      |
+|  - LLM Plan:                                          |
+|     a. Call get_weather_from_ip()                     |
+|     b. Call write_txt_file(weather_info)              |
+|     c. Call generate_qr_code(logo)                    |
+|  - Returns final confirmation                         |
++-------------------------------------------------------+
+                        |
+                        v
++-------------------------------------------------------+
+|                 END PROCESS                           |
++-------------------------------------------------------+
